@@ -345,15 +345,14 @@ class Server(faucetconfrpc_pb2_grpc.FaucetConfServerServicer):
 
         return self.request_wrapper(make_copro, context, request, default_reply)
 
-    def _get_mirror(self, request):
+    def _get_dp_ports(self, request):
         dps, _ = self._validate_faucet_config(self.config_dir)
-        dp = dps[request.dp_name]  # pylint: disable=invalid-name
-        port = dp.ports[request.port_no]
-        mirror_port = dp.ports[request.mirror_port_no]
-        mirrors = []
-        if mirror_port.mirror:
-            mirrors = list(mirror_port.mirror)
-        return (port, mirrors)
+        return dps[request.dp_name].ports
+
+    def _get_mirror(self, request):
+        ports = self._get_dp_ports(request)
+        port = ports[request.port_no]
+        return (port, list(ports[request.mirror_port_no].mirror or []))
 
     def _set_mirror(self, config_filename, request, mirrors):
         config_yaml = (
@@ -405,14 +404,9 @@ class Server(faucetconfrpc_pb2_grpc.FaucetConfServerServicer):
         return self.request_wrapper(clear_port_mirror, context, request, default_reply)
 
     def _get_port_acls(self, request):
-        dps, _ = self._validate_faucet_config(self.config_dir)
-        dp = dps[request.dp_name]  # pylint: disable=invalid-name
-        port = dp.ports[request.port_no]
-        acls_in = []
-        if port.acls_in:
-            # pylint: disable-next=protected-access
-            acls_in = [acl_in._id for acl_in in port.acls_in]
-        return acls_in
+        port = self._get_dp_ports(request)[request.port_no]
+        # pylint: disable-next=protected-access
+        return [acl_in._id for acl_in in port.acls_in or []]
 
     def _set_port_acls(self, config_filename, request, acls_in):
         config_yaml = (
