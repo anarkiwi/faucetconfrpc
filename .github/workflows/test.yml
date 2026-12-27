@@ -74,7 +74,7 @@ jobs:
         PYTHONPATH: "."
       run: |
         ./tests/codecheck.sh && \
-        PATH=~/go/bin:$PATH pytest -s ./tests/test_faucetconfrpc.py
+        PATH=~/go/bin:$PATH pytest -s -n auto --dist=worksteal ./tests/test_faucetconfrpc.py
     - name: golang install test
       run: |
         go mod download && go build ./... && go vet ./... && \

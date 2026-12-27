@@ -123,8 +123,8 @@ class ServerIntTests(unittest.TestCase):
             )  # pytype: disable=wrong-arg-types
 
         cls.host = "localhost"
-        cls.port = 59999
-        cls.prom_port = 59998
+        cls.port = 59999 - 2 * int(os.environ.get("PYTEST_XDIST_WORKER", "gw0")[2:])
+        cls.prom_port = cls.port - 1
         certstrap = shutil.which("certstrap")
         cls.assertTrue(certstrap, "certstrap not found")
         for cmd in (
