@@ -1773,14 +1773,14 @@ diagrams = ["jinja2", "railroad-diagrams"]
 
 [[package]]
 name = "pysayme"
-version = "0.15.0"
+version = "0.16.0"
 description = "Find project code that duplicates functions or constants its dependencies already export"
 optional = false
 python-versions = ">=3.12"
 groups = ["dev"]
 files = [
-    {file = "pysayme-0.15.0-py3-none-any.whl", hash = "sha256:2c39a82f280704b94041ec960fcebdf4433733180473e2b525317a070c6b3903"},
-    {file = "pysayme-0.15.0.tar.gz", hash = "sha256:57319954736d6e29753c9f948aab3f7dd296e701f06e194cdc32a445856d6d76"},
+    {file = "pysayme-0.16.0-py3-none-any.whl", hash = "sha256:b2b8043302c5322d513974cd151a81c14cafcba9776f40fa2a0d6f41489a4987"},
+    {file = "pysayme-0.16.0.tar.gz", hash = "sha256:3d40ffb09ca63217182fd70aa440a41b8236d0dec4752cf943c34048ad7bc7fd"},
 ]
 
 [package.dependencies]
@@ -2238,4 +2238,4 @@ zstd = ["backports-zstd (>=1.0.0) ; python_version < \"3.14\""]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<3.14"
-content-hash = "bdd5b08616ec6bd042658ef2b5ceb98b8bfd9d540e6ccafc81afa1eefe4b2659"
+content-hash = "bc65b8d09889b4c476cdd009134834f46c1c9fb927f2de65260743335947f2d7"
