@@ -62,6 +62,13 @@ jobs:
         PATH=~/go/bin:$PATH certstrap -v && \
         sudo apt-get update && sudo apt install -y protobuf-compiler && \
         cd src/faucetconfrpc && PATH=~/go/bin:$PATH ./generate_pb_grpc.sh && cd ../..
+    - uses: actions/cache@v6
+      with:
+        path: ~/.cache/pysayme
+        key: pysayme-${{ runner.os }}-${{ hashFiles('pyproject.toml', 'poetry.lock') }}
+        restore-keys: pysayme-${{ runner.os }}-
+    - name: pysayme
+      run: pysayme check --behaviour
     - name: tests
       env:
         PYTHONPATH: "."
