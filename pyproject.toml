@@ -22,7 +22,7 @@ attrs = "26.1.0"
 pylint = "4.2.1"
 pytype = "2024.10.11"
 pytest = "9.2.0"
-pysayme = "0.15.0"
+pysayme = "0.16.0"
 
 [tool.pysayme]
 roots = ["src", "tests", "setup.py"]
