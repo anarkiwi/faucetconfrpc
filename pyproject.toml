@@ -23,7 +23,7 @@ pylint = "4.2.1"
 pytype = "2024.10.11"
 pytest = "9.2.0"
 pytest-xdist = "3.9.0"
-pysayme = "0.16.0"
+pysayme = "0.17.0"
 
 [tool.pysayme]
 roots = ["src", "tests", "setup.py"]
