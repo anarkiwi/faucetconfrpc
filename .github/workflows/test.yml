@@ -81,3 +81,12 @@ jobs:
       run: |
         go mod download && go build ./... && go vet ./... && \
         cd tests/gotest && go mod download && go build ./... && go vet ./...
+  ci:
+    if: always()
+    needs: [docker-test, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+    - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+      run: exit 1
